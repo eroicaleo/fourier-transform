@@ -344,3 +344,56 @@ $Λ_p(t)$ can be recovered from the sum $g(t)$?
 In general, we need $T \geq 2p$.
 
 $\square$
+
+## 1.8. Periodization in general
+
+Let $f(t)$ be a function, defined for all $t$, and let $T > 0$. 
+Define
+
+$$ 
+g(t) = \sum_{n = -\infty}^{\infty}
+f(t-nT),
+$$
+
+(as we did for $Λ$ in the previous problem).
+
+(a) Provided the sum converges, show that $g(t)$ is periodic with 
+period $T$. One says that $g(t)$ is the periodization of $f(t)$ of 
+period $T$. (Later we’ll learn to express such a sum as a 
+convolution.)
+
+**Proof**:
+
+$$ 
+g(t+T)= \sum_{n = -\infty}^{\infty}
+f((t+T)-nT) \\
+= \sum_{n = -\infty}^{\infty}
+f(t - (n-1)T) \\
+= \sum_{n-1 = -\infty}^{\infty}
+f(t - (n-1)T) \\
+= \sum_{n = -\infty}^{\infty}
+f(t - nT) \\
+= g(t)
+$$
+
+$\square$
+
+(b) Give a (simple) condition on $f(t)$ and $T$ that guarantees 
+that the sum $g(t)$ converges and that it is possible to recover $f
+(t)$ from $g(t)$.
+
+**Solution**: 
+
+If we can find an $a$ such that $f(t) = 0, t \in (-\infty, a) \cup 
+(a+T, \infty)$.
+
+$\square$
+
+(c) If a function $f(t)$ is already periodic, is it equal to its own periodization? Explain.
+
+**Solution**: Assume $f(t)$ has a period of $T$.
+And $f(a) = b \neq 0$., Then $g(a)$ will not converge.
+So it's not equal to its own periodization.
+
+$\square$
+
