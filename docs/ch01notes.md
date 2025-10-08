@@ -463,3 +463,83 @@ $$
     * The larger the period in time, the smaller the spacing in
       the spectrum. The smaller the period in time, the larger the 
       spacing in the spectrum.
+
+## 1.4. Two Examples and a Warning
+
+Consider
+
+$$ 
+f(t) =
+\begin{cases}
+    +1, & 0 \leq t < \frac{1}{2} \\
+    -1, & \frac{1}{2} \leq t < 1 \\
+\end{cases}
+$$
+
+So
+
+$$
+\begin{split}
+\hat{f}(n)
+&= \int_{0}^{1} e^{-2πint} f(t) dt \\
+&= \int_{0}^{1/2} e^{-2πint} dt
+- \int_{1/2}^{1} e^{-2πint} dt \\
+&=
+-\frac{1}{2πin} e^{-2πint} \bigg|_{0}^{1/2}
++\frac{1}{2πin} e^{-2πint} \bigg|_{1/2}^{1} \\
+&=
+-\frac{1}{2πin} (e^{-πin} - 1)
++\frac{1}{2πin} (1 - e^{-πin}) \\
+&=
+\frac{1}{πin} (1 - e^{-πin}) 
+\end{split}
+$$
+
+We also have
+
+$$ 
+1 - e^{-πin} =
+\begin{cases}
+    0 & n \text{even} \\
+    2 & n \text{odd} \\
+\end{cases} 
+$$
+
+Now combine the positive and negative terms and use
+
+$$ 
+e^{2πint} - e^{-2πint} = 2i \sin 2πnt
+$$
+
+The final answer is:
+
+$$ 
+\frac{4}{π} \sum_{k = 0}^{\infty}
+\frac{1}{2k+1} \sin 2π (2k+1)t .
+$$
+
+> We shouldn’t expect to represent a function like the square wave
+> by a finite sum of complex exponentials.
+
+> Why? Because a finite sum of continuous
+> functions is continuous and the square wave has jump 
+> discontinuities. For maybe
+the first time in your life, one of those theorems from calculus that seemed so
+pointless at the time makes an appearance: The sum of two (or a finite number)
+of continuous functions is continuous.
+
+> Whatever else we may be able to conclude
+> about a Fourier series representation for a square wave, it must 
+> contain arbitrarily high frequencies.
+
+### Triangle waveform
+
+Consider
+
+$$ 
+g(t) = \frac{1}{2} - |t| =
+\begin{cases}
+    \frac{1}{2} + t, -\frac{1}{2} \leq t \leq 0 \\
+    \frac{1}{2} - t,  0 \leq t \leq \frac{1}{2}, \\
+\end{cases} 
+$$
