@@ -543,3 +543,97 @@ g(t) = \frac{1}{2} - |t| =
     \frac{1}{2} - t,  0 \leq t \leq \frac{1}{2}, \\
 \end{cases} 
 $$
+
+We have
+
+$$
+\begin{split}
+\hat{g}(n) 
+&= \int_{-1/2}^{1/2} e^{-2πint} (\frac{1}{2} - |t|) \\
+&= \int_{-1/2}^{0} e^{-2πint} (\frac{1}{2} + t)
++ \int_{0}^{1/2} e^{-2πint} (\frac{1}{2} - t)
+\end{split}
+$$
+
+We first compute
+
+$$
+\int_{-1/2}^{1/2} e^{-2πint} dt \\
+= - \frac{1}{2πin} e^{-2πint} \bigg|_{-1/2}^{1/2} \\
+= - \frac{1}{2πin} \left[ e^{-πin} - e^{πin} \right] \\
+= 0
+$$
+
+Then let $A(n) = \int_{-1/2}^{0} e^{-2πint} t dt$. Now
+consider
+
+$$
+A(-n) = \int_{-1/2}^{0} e^{2πint} t dt \\
+= \int_{1/2}^{0} e^{-2πins} s ds \\
+= -\int_{0}^{1/2} e^{-2πins} s ds
+$$
+
+So $\hat{g}(n) = A(n) + A(-n)$. We can see $\hat{g}(n)$ is even.
+
+And finally
+
+$$
+\begin{split}
+\int_{-1/2}^{0} e^{-2πint} t dt
+&= \frac{e^{-2πint} t}{-2πin} \bigg|_{-1/2}^{0}
++ \frac{1}{2πin} \int_{-1/2}^{0} e^{-2πint} dt \\
+&=
+-\frac{e^{πin}}{4πin} +
+\frac{e^{-2πint}}{4π^2n^2} \bigg|_{-1/2}^{0}\\
+&=
+-\frac{e^{πin}}{4πin} +
+\frac{1}{4π^2n^2}\left[ 1 - e^{πin} \right] \\
+&=
+\frac{πine^{πin}}{4π^2n^2} +
+\frac{1}{4π^2n^2}\left[ 1 - e^{πin} \right] \\
+&= \frac{1 + πine^{πin} - e^{πin}}{4π^2n^2}
+\end{split}
+$$
+
+Then $\hat{g}(n) = A(n) + A(-n)$
+
+$$ 
+(πine^{πin} - e^{πin}) + (πi(-n)e^{πi(-n)} - e^{πi(-n)}) \\
+= πin(e^{πin} - e^{πi(-n)}) - (e^{πin} + e^{πi(-n)}) \\
+= πin(2i \sin (πn)) - 2 \cos (πn) \\
+= - 2 (πn\sin (πn) +  \cos (πn)) \\
+= - 2 \cos (πn)
+$$
+
+So
+
+$$ 
+\hat{g}(n) = \frac{1-\cos (πn)}{2π^2n^2} \\
+= \begin{cases}
+  0 &\text{n is even}\\
+  \frac{2}{π^2n^2} &\text{n is odd}\\
+\end{cases} 
+$$.
+
+Then consider
+
+$$ 
+\hat{g}(n)e^{-2πint} + \hat{g}((-n))e^{-2πi(-n)t} \\
+= 2 \hat{g}(n) \cos (2πnt) \\
+= \frac{\cos (2πnt)}{π^2n^2}  \quad \text{n is odd}
+$$
+
+Then the Fourier series is
+
+$$ 
+\frac{1}{4} + \sum_{k = 0}^{\infty }
+\frac{2 \cos (2π(2k+1)t)}{π^2(2k+1)^2}
+$$
+
+> So why we still have infinite items. This is because finite
+> sines and cosines items are differential to any order.
+> We cannot expect a finite Fourier series to represent the triangle 
+> wave exactly because the triangle wave has corners.
+
+> aphorism: A discontinuity in any order derivative of a periodic 
+> function will force an infinite Fourier series.

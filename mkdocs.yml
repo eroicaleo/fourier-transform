@@ -5,6 +5,9 @@ nav:
   - Home: index.md
   - Chapter 01 Notes : ch01notes.md
   - Chapter 01 Exercises : ch01ex.md
+  - Fourier Analysis Chapter 02 Notes : fach02notes.md
+  - Fourier Analysis Chapter 02 Exercises : fach02ex.md
+  - Fourier Analysis Other Notes : fa-other-notes.md
   - Appendix B : appendix-b.md
 
 extra_javascript: 
