@@ -44,7 +44,7 @@
                 </li>
               </ul>
               <ul class="current">
-                <li class="toctree-l1 current"><a class="reference internal current" href="./">Chapter 01 Notes</a>
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Chapter 01 Notes</a>
     <ul class="current">
     <li class="toctree-l2"><a class="reference internal" href="#11-choices-welcome-aboard">1.1 Choices: Welcome Aboard</a>
     </li>
@@ -84,11 +84,29 @@
     </li>
         </ul>
     </li>
+    <li class="toctree-l2"><a class="reference internal" href="#14-two-examples-and-a-warning">1.4. Two Examples and a Warning</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#triangle-waveform">Triangle waveform</a>
+    </li>
+        </ul>
+    </li>
     </ul>
                 </li>
               </ul>
               <ul>
                 <li class="toctree-l1"><a class="reference internal" href="../ch01ex/">Chapter 01 Exercises</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../fach02notes/">Fourier Analysis Chapter 02 Notes</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../fach02ex/">Fourier Analysis Chapter 02 Exercises</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../fa-other-notes/">Fourier Analysis Other Notes</a>
                 </li>
               </ul>
               <ul>
@@ -108,7 +126,7 @@
       <div class="wy-nav-content">
         <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
   <ul class="wy-breadcrumbs">
-    <li><a href=".." class="icon icon-home" aria-label="Docs"></a> &raquo;</li>
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
       <li class="breadcrumb-item active">Chapter 01 Notes</li>
     <li class="wy-breadcrumbs-aside">
           <a href="https://github.com/eroicaleo/fourier-transform/blob/main/docs/ch01notes.md" class="icon icon-github"> Edit on Github</a>
@@ -577,6 +595,176 @@ c_n e^{2πint/T}
 </ul>
 </li>
 </ul>
+<h2 id="14-two-examples-and-a-warning">1.4. Two Examples and a Warning</h2>
+<p>Consider</p>
+<p>
+<script type="math/tex; mode=display"> 
+f(t) =
+\begin{cases}
+    +1, & 0 \leq t < \frac{1}{2} \\
+    -1, & \frac{1}{2} \leq t < 1 \\
+\end{cases}
+</script>
+</p>
+<p>So</p>
+<p>
+<script type="math/tex; mode=display">
+\begin{split}
+\hat{f}(n)
+&= \int_{0}^{1} e^{-2πint} f(t) dt \\
+&= \int_{0}^{1/2} e^{-2πint} dt
+- \int_{1/2}^{1} e^{-2πint} dt \\
+&=
+-\frac{1}{2πin} e^{-2πint} \bigg|_{0}^{1/2}
++\frac{1}{2πin} e^{-2πint} \bigg|_{1/2}^{1} \\
+&=
+-\frac{1}{2πin} (e^{-πin} - 1)
++\frac{1}{2πin} (1 - e^{-πin}) \\
+&=
+\frac{1}{πin} (1 - e^{-πin}) 
+\end{split}
+</script>
+</p>
+<p>We also have</p>
+<p>
+<script type="math/tex; mode=display"> 
+1 - e^{-πin} =
+\begin{cases}
+    0 & n \text{even} \\
+    2 & n \text{odd} \\
+\end{cases} 
+</script>
+</p>
+<p>Now combine the positive and negative terms and use</p>
+<p>
+<script type="math/tex; mode=display"> 
+e^{2πint} - e^{-2πint} = 2i \sin 2πnt
+</script>
+</p>
+<p>The final answer is:</p>
+<p>
+<script type="math/tex; mode=display"> 
+\frac{4}{π} \sum_{k = 0}^{\infty}
+\frac{1}{2k+1} \sin 2π (2k+1)t .
+</script>
+</p>
+<blockquote>
+<p>We shouldn’t expect to represent a function like the square wave
+by a finite sum of complex exponentials.</p>
+<p>Why? Because a finite sum of continuous
+functions is continuous and the square wave has jump 
+discontinuities. For maybe
+the first time in your life, one of those theorems from calculus that seemed so
+pointless at the time makes an appearance: The sum of two (or a finite number)
+of continuous functions is continuous.</p>
+<p>Whatever else we may be able to conclude
+about a Fourier series representation for a square wave, it must 
+contain arbitrarily high frequencies.</p>
+</blockquote>
+<h3 id="triangle-waveform">Triangle waveform</h3>
+<p>Consider</p>
+<p>
+<script type="math/tex; mode=display"> 
+g(t) = \frac{1}{2} - |t| =
+\begin{cases}
+    \frac{1}{2} + t, -\frac{1}{2} \leq t \leq 0 \\
+    \frac{1}{2} - t,  0 \leq t \leq \frac{1}{2}, \\
+\end{cases} 
+</script>
+</p>
+<p>We have</p>
+<p>
+<script type="math/tex; mode=display">
+\begin{split}
+\hat{g}(n) 
+&= \int_{-1/2}^{1/2} e^{-2πint} (\frac{1}{2} - |t|) \\
+&= \int_{-1/2}^{0} e^{-2πint} (\frac{1}{2} + t)
++ \int_{0}^{1/2} e^{-2πint} (\frac{1}{2} - t)
+\end{split}
+</script>
+</p>
+<p>We first compute</p>
+<p>
+<script type="math/tex; mode=display">
+\int_{-1/2}^{1/2} e^{-2πint} dt \\
+= - \frac{1}{2πin} e^{-2πint} \bigg|_{-1/2}^{1/2} \\
+= - \frac{1}{2πin} \left[ e^{-πin} - e^{πin} \right] \\
+= 0
+</script>
+</p>
+<p>Then let <script type="math/tex">A(n) = \int_{-1/2}^{0} e^{-2πint} t dt</script>. Now
+consider</p>
+<p>
+<script type="math/tex; mode=display">
+A(-n) = \int_{-1/2}^{0} e^{2πint} t dt \\
+= \int_{1/2}^{0} e^{-2πins} s ds \\
+= -\int_{0}^{1/2} e^{-2πins} s ds
+</script>
+</p>
+<p>So <script type="math/tex">\hat{g}(n) = A(n) + A(-n)</script>. We can see <script type="math/tex">\hat{g}(n)</script> is even.</p>
+<p>And finally</p>
+<p>
+<script type="math/tex; mode=display">
+\begin{split}
+\int_{-1/2}^{0} e^{-2πint} t dt
+&= \frac{e^{-2πint} t}{-2πin} \bigg|_{-1/2}^{0}
++ \frac{1}{2πin} \int_{-1/2}^{0} e^{-2πint} dt \\
+&=
+-\frac{e^{πin}}{4πin} +
+\frac{e^{-2πint}}{4π^2n^2} \bigg|_{-1/2}^{0}\\
+&=
+-\frac{e^{πin}}{4πin} +
+\frac{1}{4π^2n^2}\left[ 1 - e^{πin} \right] \\
+&=
+\frac{πine^{πin}}{4π^2n^2} +
+\frac{1}{4π^2n^2}\left[ 1 - e^{πin} \right] \\
+&= \frac{1 + πine^{πin} - e^{πin}}{4π^2n^2}
+\end{split}
+</script>
+</p>
+<p>Then <script type="math/tex">\hat{g}(n) = A(n) + A(-n)</script>
+</p>
+<p>
+<script type="math/tex; mode=display"> 
+(πine^{πin} - e^{πin}) + (πi(-n)e^{πi(-n)} - e^{πi(-n)}) \\
+= πin(e^{πin} - e^{πi(-n)}) - (e^{πin} + e^{πi(-n)}) \\
+= πin(2i \sin (πn)) - 2 \cos (πn) \\
+= - 2 (πn\sin (πn) +  \cos (πn)) \\
+= - 2 \cos (πn)
+</script>
+</p>
+<p>So</p>
+<p>
+<script type="math/tex; mode=display"> 
+\hat{g}(n) = \frac{1-\cos (πn)}{2π^2n^2} \\
+= \begin{cases}
+  0 &\text{n is even}\\
+  \frac{2}{π^2n^2} &\text{n is odd}\\
+\end{cases} 
+</script>.</p>
+<p>Then consider</p>
+<p>
+<script type="math/tex; mode=display"> 
+\hat{g}(n)e^{-2πint} + \hat{g}((-n))e^{-2πi(-n)t} \\
+= 2 \hat{g}(n) \cos (2πnt) \\
+= \frac{\cos (2πnt)}{π^2n^2}  \quad \text{n is odd}
+</script>
+</p>
+<p>Then the Fourier series is</p>
+<p>
+<script type="math/tex; mode=display"> 
+\frac{1}{4} + \sum_{k = 0}^{\infty }
+\frac{2 \cos (2π(2k+1)t)}{π^2(2k+1)^2}
+</script>
+</p>
+<blockquote>
+<p>So why we still have infinite items. This is because finite
+sines and cosines items are differential to any order.
+We cannot expect a finite Fourier series to represent the triangle 
+wave exactly because the triangle wave has corners.</p>
+<p>aphorism: A discontinuity in any order derivative of a periodic 
+function will force an infinite Fourier series.</p>
+</blockquote>
               
             </div>
           </div><footer>
@@ -603,6 +791,10 @@ c_n e^{2πint/T}
 
   <div class="rst-versions" role="note" aria-label="Versions">
   <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/eroicaleo/fourier-transform/" class="fa fa-code-fork" style="color: #fcfcfc"> Github</a>
+        </span>
     
     
       <span><a href=".." style="color: #fcfcfc">&laquo; Previous</a></span>

@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Fourier Analysis Chapter 02 Notes - Lectures on the Fourier Transform and Its Applications</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Fourier Analysis Chapter 02 Notes";
+        var mkdocs_page_input_path = "fach02notes.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> Lectures on the Fourier Transform and Its Applications
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Home</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../ch01notes/">Chapter 01 Notes</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../ch01ex/">Chapter 01 Exercises</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Fourier Analysis Chapter 02 Notes</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#21-examples-and-formulation-of-the-problem">2.1 Examples and formulation of the problem</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#211-main-definitions-and-some-examples">2.1.1 Main definitions and some examples</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="#the-n-th-partial-sum">The N th partial sum</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#example-2">Example 2.</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#example-5">Example 5.</a>
+    </li>
+        </ul>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#22-uniqueness-of-fourier-series">2.2 Uniqueness of Fourier series</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#theorem-21">Theorem 2.1</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#corollary-22">Corollary 2.2</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#corollary-23">Corollary 2.3</a>
+    </li>
+        </ul>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../fach02ex/">Fourier Analysis Chapter 02 Exercises</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../fa-other-notes/">Fourier Analysis Other Notes</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../appendix-b/">Appendix B</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">Lectures on the Fourier Transform and Its Applications</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Fourier Analysis Chapter 02 Notes</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/eroicaleo/fourier-transform/blob/main/docs/fach02notes.md" class="icon icon-github"> Edit on Github</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="chapter-2-basic-properties-of-fourier-series">Chapter 2. BASIC PROPERTIES OF FOURIER SERIES</h1>
+<h2 id="21-examples-and-formulation-of-the-problem">2.1 Examples and formulation of the problem</h2>
+<h3 id="211-main-definitions-and-some-examples">2.1.1 Main definitions and some examples</h3>
+<p>
+<script type="math/tex; mode=display"> 
+\hat{f}(n) = \frac{1}{L} \int_{a}^{b} f(x) e^{-2 \pi in x} d x, \qquad n \in \mathbb{Z}
+</script>
+</p>
+<h4 id="the-n-th-partial-sum">The <script type="math/tex">N</script> th partial sum</h4>
+<p>The <script type="math/tex">N</script> th partial sum of the Fourier series of <script type="math/tex">f</script>, for <script type="math/tex">N</script> a positive
+integer, is a particular example of a trigonometric polynomial. It is
+given by</p>
+<p>
+<script type="math/tex; mode=display"> 
+S_N(f)(x) = \sum_{n = -N}^{N} \hat{f}(n) e^{2πinx/L}
+</script>
+</p>
+<h4 id="example-2">Example 2.</h4>
+<p>Define <script type="math/tex">f(\theta) = (\pi - \theta)^2 / 4</script> for
+<script type="math/tex">0 \leq \theta \leq 2 \pi</script>.
+Then successive
+integration by parts similar to that performed in the 
+previous example yield</p>
+<p>
+<script type="math/tex; mode=display"> 
+f(b) g(b) - f(a) g(a)
+= \int_{a}^{b} f'(x) g(x) dx +
+\int_{a}^{b} f(x) g'(x) dx
+</script>
+</p>
+<p>We first omit the coeffcients <script type="math/tex">\frac{1}{2 \pi}</script>.
+Note</p>
+<p>
+<script type="math/tex; mode=display"> 
+f'(\theta) = \frac{\theta - \pi}{2} \\
+f''(\theta) = \frac{1}{2}
+</script>
+</p>
+<p>
+<script type="math/tex; mode=display"> 
+\begin{align*}
+\int_{0}^{2\pi} f(\theta) e^{-in \theta} d \theta
+&= \left[ \frac{f(\theta) e^{-in \theta}}{-in} \right]^{2 \pi}_0
+ + \frac{1}{in} \int_{0}^{2\pi} f'(\theta) e^{-in \theta} d \theta
+ \\
+&= \frac{1}{in} \int_{0}^{2\pi} f'(\theta) e^{-in \theta} d \theta \\
+\end{align*}
+</script>
+</p>
+<p>With the similar procedure, we have</p>
+<p>
+<script type="math/tex; mode=display"> 
+\begin{align*}
+\int_{0}^{2\pi} f'(\theta) e^{-in \theta} d \theta
+&=
+\left[ 
+\frac{f'(\theta)e^{-inθ}}{-in}
+\right]^{2 \pi}_0 + \frac{1}{in} \int_{0}^{2\pi} f''(\theta) e^{-inθ} d \theta\\
+&= \frac{\pi}{-in}
+\end{align*} 
+</script>
+</p>
+<p>So <script type="math/tex">\hat{f}(n) = \frac{1}{2 n^2}, n \neq 0</script>.</p>
+<p>When <script type="math/tex">n = 0</script>
+</p>
+<p>
+<script type="math/tex; mode=display"> 
+\int_{0}^{2\pi} f(\theta) e^{-inθ} d \theta
+= \int_{0}^{2\pi} f(\theta) d \theta \\
+= \left[ -\frac{(\pi - \theta)^3}{12} \right]_{0}^{2 \pi} \\
+= \frac{\pi^3}{6}
+</script>
+</p>
+<p>So <script type="math/tex">\hat{f}(0) = \frac{\pi^2}{12}</script>.</p>
+<p>
+<script type="math/tex">\square</script>
+</p>
+<h4 id="example-5">Example 5.</h4>
+<p>The function <script type="math/tex">P_r(\theta)</script>, called the Poisson kernel, is defined
+for <script type="math/tex">\theta \in [-\pi, \pi]</script> and <script type="math/tex">0 \leq r < 1</script> by the absolutely and uniformly convergent series</p>
+<p>
+<script type="math/tex; mode=display"> 
+P_r(\theta) =
+\sum_{n = -\infty }^{\infty} r^{|n|} e^{in\theta}
+</script>
+</p>
+<p>Note that in calculating the Fourier coeffcients of <script type="math/tex">P_r(\theta)</script> we 
+can interchange the order of integration and summation since the sum 
+converges uniformly in <script type="math/tex">\theta</script> for
+each fixed <script type="math/tex">r</script>.</p>
+<p>We want to prove this lemma: if <script type="math/tex">a_n(x)</script> is defined on
+<script type="math/tex">[a, b]</script> and they are integrable on <script type="math/tex">[a, b]</script> and
+let <script type="math/tex">b_n = \int_{a}^{b}a_n(x) dx</script> .
+Assume <script type="math/tex">\sum_{}^{} a_n(x)</script> converges uniformly to <script type="math/tex">a(x)</script>, then
+<script type="math/tex">a(x)</script> is integrable. Furthurmore, let <script type="math/tex">b = \int_{a}^{b} a(x) dx</script>,
+then <script type="math/tex">b = \sum_{}^{} b_n</script>.</p>
+<p><strong>Proof</strong>: We first prove <script type="math/tex">a(x)</script> is integrable.
+Given any <script type="math/tex">\epsilon</script>, we want find a partition <script type="math/tex">P</script> such that
+<script type="math/tex">U(f,P) - L(f,P) < \epsilon</script>.</p>
+<p>Since <script type="math/tex">\sum_{}^{} a_n(x)</script> converges uniformly to <script type="math/tex">a(x)</script>, we can find
+<script type="math/tex">N</script> such that <script type="math/tex">|a(x) - S_N(x)| < \frac{\epsilon }{3(b-a)}</script>, where
+<script type="math/tex">S_N(x) = \sum_{n = 1}^{N}a_n(x)</script>.</p>
+<p>Since <script type="math/tex">a_n(x)</script> are all integrable, so is <script type="math/tex">S_N(x)</script>, then we can find
+a parition <script type="math/tex">P</script> of <script type="math/tex">S_N</script>, <script type="math/tex">a = x_1 < x_2 < \cdots < x_n = b</script>  such 
+that <script type="math/tex">U(S_N, P) - L(S_N, P) < \epsilon / 3</script>.</p>
+<p>Let <script type="math/tex">m_k, M_k</script> be the infimum and supremum of <script type="math/tex">a(x)</script> on partition 
+<script type="math/tex">K</script>, i.e. <script type="math/tex">[x_k, x_{k+1}]</script>. Similerly, let <script type="math/tex">p_k, P_k</script> be those of
+<script type="math/tex">S_N(x)</script>.</p>
+<p>Since
+<script type="math/tex">S_N(x) - \frac{\epsilon }{3(b-a)} < a(x) < S_N(x) + \frac{\epsilon }
+{3(b-a)}</script>, then</p>
+<p>
+<script type="math/tex; mode=display"> 
+p_k - \frac{\epsilon }{3(b-a)} \leq m_k \leq M_k
+\leq P_k + \frac{\epsilon }{3(b-a)}
+</script>
+</p>
+<p>i.e.</p>
+<p>
+<script type="math/tex; mode=display"> 
+M_k - m_k \leq P_k - p_k + \frac{2 \epsilon }
+{3(b-a)}
+</script>
+</p>
+<p>Then we have</p>
+<p>
+<script type="math/tex; mode=display"> 
+U(f,P) - L(f,P) \leq (U(S_N, P) - L(S_N, P)) + \frac{2\epsilon }
+{3(b-a)} (b-a)
+< \frac{\epsilon }{3} + \frac{2 \epsilon }{3} = \epsilon 
+</script>
+</p>
+<p>Therefore, <script type="math/tex">a(x)</script> is integrable.</p>
+<p>For any given <script type="math/tex">n</script>,</p>
+<p>
+<script type="math/tex; mode=display"> 
+\begin{align*}
+\sum_{i = 1}^{n} b_i
+&= \sum_{i = 1}^{n} \int_{a}^{b} a_i(x) dx \\
+&= \int_{a}^{b} \left( \sum_{i = 1}^{n} a_i(x) \right) dx \\
+&= \int_{a}^{b} S_n(x) dx
+\end{align*}
+</script>
+</p>
+<p>Also</p>
+<p>
+<script type="math/tex; mode=display"> 
+\begin{align*}
+\left| 
+\int_{a}^{b} a(x) dx - \int_{a}^{b} S_n(x) dx
+ \right| \leq \int_{a}^{b}
+ \left| 
+    a(x) - S_n(x)
+  \right| dx
+\end{align*} 
+</script>
+</p>
+<p>Since <script type="math/tex">S_n(x)</script> converges to <script type="math/tex">a(x)</script> uniformly, for any <script type="math/tex">\epsilon</script>,
+we can find <script type="math/tex">N</script>, if <script type="math/tex">n > N</script>,
+<script type="math/tex">|S_n(x) - a(x)| < \frac{\epsilon }{b-a}, \forall x \in [a,b]</script>
+</p>
+<p>then</p>
+<p>
+<script type="math/tex; mode=display"> 
+\int_{a}^{b} |a(x) - S_n(x)| dx \leq \frac{\epsilon }{b-a} (b-a)
+= \epsilon
+</script>
+</p>
+<p>So we have</p>
+<p>
+<script type="math/tex; mode=display"> 
+\lim_{n \to \infty} \int_{a}^{b} |a(x) - S_n(x)| dx = 0
+</script>
+</p>
+<p>That means</p>
+<p>
+<script type="math/tex; mode=display"> 
+\lim_{n \to \infty} \int_{a}^{b} S_n(x) dx = \int_{a}^{b} a(x) dx
+</script>
+</p>
+<p>So</p>
+<p>
+<script type="math/tex; mode=display">
+\begin{align*}
+\int_{a}^{b} a(x) dx
+&= \lim_{n \to \infty} \int_{a}^{b} S_n(x) dx \\
+&= \lim_{n \to \infty} \sum_{i = 1}^{n} b_i \\
+&= b
+\end{align*} 
+</script>
+</p>
+<p>That means the
+summation and integral are interchangeable.</p>
+<p>
+<script type="math/tex">\square</script>
+</p>
+<h2 id="22-uniqueness-of-fourier-series">2.2 Uniqueness of Fourier series</h2>
+<h4 id="theorem-21">Theorem 2.1</h4>
+<p>Suppose that <script type="math/tex">f</script> is an integrable function on the circle with
+<script type="math/tex">\hat{f}(n) = 0</script>. for all <script type="math/tex">n \in \mathbb{Z}</script>. Then
+<script type="math/tex">f(\theta_0) = 0</script> whenever <script type="math/tex">f</script> is continuous at the
+point <script type="math/tex">\theta_0</script>.</p>
+<p><strong>Proof</strong>:</p>
+<p>We suppose first that <script type="math/tex">f</script> is real-valued, and argue by
+contradiction. Assume, without loss of generality,
+that <script type="math/tex">f</script> is defined on <script type="math/tex">[-\pi, \pi]</script>, that <script type="math/tex">\theta_0 = 0</script>, and
+<script type="math/tex">f(0) > 0</script>.</p>
+<p>Since <script type="math/tex">f</script> is continuous at <script type="math/tex">0</script>, then we can find a small <script type="math/tex">\delta</script>,
+e.g. <script type="math/tex">0 < \delta < \pi/4</script>,
+if <script type="math/tex">|\theta| \leq \delta</script>, then <script type="math/tex">f(\theta) > f(0)/2</script>.</p>
+<p>Based on this <script type="math/tex">\delta</script>, we can find <script type="math/tex">\epsilon</script>, such that</p>
+<p>
+<script type="math/tex; mode=display"> 
+|\epsilon + \cos \theta| \leq 1 - \epsilon / 2
+</script>
+</p>
+<p>for <script type="math/tex">\delta \leq |\theta| \leq \pi</script>, in fact, we just need
+set <script type="math/tex">\epsilon = \frac{2}{3} (1 - \cos \delta )</script>.</p>
+<p>
+<script type="math/tex">\cos \theta</script> is monotonically
+decreasing in <script type="math/tex">[\delta, \pi]</script>, so when
+<script type="math/tex">\theta \in [\delta, \pi]</script>
+</p>
+<p>
+<script type="math/tex; mode=display">
+\begin{align*}
+-(1 - \epsilon / 2) \leq 
+-1 + \epsilon \leq \epsilon + \cos \theta
+\leq \epsilon + \cos \delta
+= 1 - \epsilon / 2
+\end{align*} 
+</script>
+</p>
+<p>So</p>
+<p>
+<script type="math/tex; mode=display">
+\begin{align*}
+|\epsilon + \cos \theta|
+&\leq 1 - \epsilon / 2
+\end{align*} 
+</script>
+</p>
+<p>Also <script type="math/tex">\cos \theta</script> is an even function, so</p>
+<p>
+<script type="math/tex; mode=display"> 
+|\epsilon + \cos \theta| \leq 1 - \epsilon / 2
+</script>
+</p>
+<p>for <script type="math/tex">\delta \leq |\theta| \leq \pi</script>.</p>
+<p>Let <script type="math/tex">p(\theta) = \epsilon + \cos \theta</script>, and
+<script type="math/tex">p_k(\theta) = (\epsilon + \cos \theta)^k</script>.</p>
+<p>Note <script type="math/tex">p(0) = 1 + \epsilon</script>, so we can find
+a <script type="math/tex">0 < \eta < \delta</script>, such that for
+<script type="math/tex">0 \leq |\theta| \leq \eta</script>,
+<script type="math/tex">p(\theta) \geq 1 + \epsilon / 2</script>.</p>
+<p>Now we can consider</p>
+<p>
+<script type="math/tex; mode=display"> 
+A_k = \int_{-\pi}^{\pi}
+f(\theta) p_k(\theta) d \theta
+</script>
+</p>
+<p>On one hand, <script type="math/tex">p_k(\theta)</script> is a
+trigonometric polynomial, because</p>
+<p>
+<script type="math/tex; mode=display"> 
+p_k(\theta) = (\epsilon + \frac{e^{iθ}+ e^{-iθ}}{2})^k
+</script>
+</p>
+<p>Since <script type="math/tex">\hat{f}(n) = \frac{1}{2 \pi} \int_{-\pi}^{\pi} f(\theta) e^{-in \theta} d \theta = 0</script> for all <script type="math/tex">n</script>, we have <script type="math/tex">A_k = 0</script> for all <script type="math/tex">k</script>.</p>
+<p>On the other hand,</p>
+<p>
+<script type="math/tex; mode=display"> 
+A_k = \int_{|\theta| \leq \eta} f(\theta) p_k(\theta) d \theta
++ \int_{\eta \leq |\theta| \leq \delta}^{} f(\theta) p_k(\theta) d \theta
++ \int_{\delta \leq |\theta| \leq \pi}^{} f(\theta) p_k(\theta) d \theta \\
+= B_k + C_k + D_k
+</script>
+</p>
+<p>When <script type="math/tex">0 \leq |\theta| \leq \eta</script>
+</p>
+<p>
+<script type="math/tex; mode=display"> 
+\begin{align*}
+f(\theta) &\geq \frac{f(0)}{2} \\
+p(\theta) &\geq 1 + \epsilon / 2 \\
+&\Rightarrow \\
+p_k(\theta) & \geq (1 + \epsilon / 2)^k \\
+&\Rightarrow \\
+B_k & \geq \frac{f(0)}{2} (1 + \epsilon / 2) ^k (2 \eta) \\
+&= f(0) \eta (1 + \epsilon / 2) ^k
+\end{align*} 
+</script>
+</p>
+<p>So <script type="math/tex">B_k \rightarrow +\infty</script> as <script type="math/tex">k \rightarrow +\infty</script>.</p>
+<p>When <script type="math/tex">\eta \leq |\theta| \leq \delta</script>
+</p>
+<p>
+<script type="math/tex; mode=display"> 
+\begin{align*}
+f(\theta) &\geq \frac{f(0)}{2} > 0 \\
+\epsilon + \cos \theta &\geq \epsilon + \cos \delta > 0 \\
+& \Rightarrow f(\theta) p_k(\theta) > 0 \\
+& \Rightarrow C_k \geq 0 \\
+\end{align*} 
+</script>
+</p>
+<p>When <script type="math/tex">\delta \leq |\theta| \leq \pi</script>,</p>
+<p>Since <script type="math/tex">f(\theta)</script> is integrable on <script type="math/tex">[-\pi, \pi]</script>, so <script type="math/tex">f(\theta)</script> is
+bounded, i.e. <script type="math/tex">|f(\theta)| \leq B</script>.</p>
+<p>Also</p>
+<p>
+<script type="math/tex; mode=display"> 
+\begin{align*}
+|p(\theta)| &\leq (1 - \epsilon / 2) \\
+&\Rightarrow \\
+|p(\theta)|^k &\leq (1 - \epsilon / 2)^k \\
+&\Rightarrow \\
+|D_k| &\leq \int_{\delta \leq |\theta| \leq \pi}
+|f(\theta) p_k(\theta)| d \theta \\
+&\leq B(1- \epsilon / 2)^k \cdot 2(\pi - \delta)
+\end{align*} 
+</script>
+</p>
+<p>So <script type="math/tex">|D_k| \rightarrow 0</script> as <script type="math/tex">k \rightarrow +\infty</script>.</p>
+<p>Together we have <script type="math/tex">A_k = B_k + C_k + D_k \rightarrow +\infty</script>
+as <script type="math/tex">k \rightarrow +\infty</script>. </p>
+<p>So we reach a contradiction. Which means <script type="math/tex">f(0) = 0</script>.</p>
+<p>Next, if <script type="math/tex">f(\theta)</script> is a complex valued 
+function, such that
+<script type="math/tex">f(\theta) = g(\theta) + i h(\theta)</script>, where
+<script type="math/tex">g, h</script> are real valued function. </p>
+<p>First note</p>
+<p>
+<script type="math/tex; mode=display">
+\begin{align*}
+\hat{\overline{f}}(n)
+&= \frac{1}{2 \pi} \int_{-\pi}^{\pi} \overline{f}(\theta) e^{-in \theta} d \theta \\
+&= \overline{
+\frac{1}{2 \pi} \int_{-\pi}^{\pi} f(\theta) e^{in \theta} d \theta
+} \\
+&= \overline{\hat{f}(-n)} \\
+&= 0
+\end{align*} 
+</script>
+</p>
+<p>Then</p>
+<p>
+<script type="math/tex; mode=display">
+\begin{align*}
+\hat{g}(n) 
+&= \frac{1}{2 \pi} \int_{-\pi}^{\pi} g(\theta) e^{-in \theta} d \theta \\
+&= \frac{1}{2 \pi} \int_{-\pi}^{\pi} \frac{f(\theta) + \overline{f(\theta)}}{2} e^{-in \theta} d \theta \\
+&= \frac{1}{2} (\hat{f}(n) + \hat{\overline{f}}(n)) \\
+&= 0
+\end{align*} 
+</script>
+</p>
+<p>Similerly, <script type="math/tex">\hat{h}(n) = 0</script>.</p>
+<p>If <script type="math/tex">f(0) \neq 0</script>, then either
+<script type="math/tex">g(0) \neq 0</script> or <script type="math/tex">h(0) \neq 0</script>.
+Then we can reuse the case when <script type="math/tex">f</script> is
+a real valued function.</p>
+<p>This concludes the proof.</p>
+<p>
+<script type="math/tex">\square</script>
+</p>
+<h3 id="corollary-22">Corollary 2.2</h3>
+<p>If <script type="math/tex">f</script> is continuous on the circle and <script type="math/tex">\hat{f}(n) = 0</script> for all
+<script type="math/tex">n \in \mathbb{Z}</script> , then <script type="math/tex">f = 0</script>.</p>
+<p>
+<script type="math/tex">\square</script>
+</p>
+<h3 id="corollary-23">Corollary 2.3</h3>
+<p>Suppose that <script type="math/tex">f</script> is a continuous function on the circle and
+that the Fourier series of <script type="math/tex">f</script> is absolutely convergent, </p>
+<p>
+<script type="math/tex; mode=display"> 
+\sum_{n = -\infty}^{\infty} | \hat{f}(n) | < \infty
+</script>
+</p>
+<p>Then, the Fourier series converges uniformly to <script type="math/tex">f</script>, that is,</p>
+<p>
+<script type="math/tex; mode=display"> 
+\lim_{N \to \infty} S_N(f)(\theta) = f(\theta) \quad \text{uniformly in } \theta
+</script>
+</p>
+<p><strong>Proof</strong>:</p>
+<p>The <script type="math/tex">N</script> th partial sum is defined as</p>
+<p>
+<script type="math/tex; mode=display"> 
+S_N(f)(\theta) = \sum_{n = -N}^{N} \hat{f}(n) e^{in\theta}
+</script>
+</p>
+<p>Since <script type="math/tex">\sum_{n = -\infty}^{\infty} | \hat{f}(n) | < \infty</script> we know
+<script type="math/tex">S_N(f)(\theta)</script> converges uniformly to a function <script type="math/tex">g(\theta)</script>. Furthurmore,
+each <script type="math/tex">S_N(\theta)</script> is continuous function, then <script type="math/tex">g(\theta)</script> is continuous.</p>
+<p>Given any <script type="math/tex">k</script>, we want to show <script type="math/tex">\hat{g}(k) = \hat{f}(k)</script>.</p>
+<p>First note as long as <script type="math/tex">N > |k|</script>, <script type="math/tex">\widehat{S_N(f)}(k) = \hat{f}(k)</script>.</p>
+<p>Also note <script type="math/tex">S_N(f)(\theta) e^{-ikθ}</script> converges uniformly to <script type="math/tex">g(\theta) e^{-ikθ}</script>.</p>
+<p>For understanding analysis 2nd ed. theorem 7.4.4 (Integrable Limit Theorem).</p>
+<p>We know</p>
+<p>
+<script type="math/tex; mode=display"> 
+\lim_{N \to \infty} \frac{1}{2 \pi}\int_{0}^{2\pi} S_N(f)(\theta) e^{-ikθ} =
+\frac{1}{2 \pi}\int_{0}^{2\pi} g(\theta) e^{-ikθ} d \theta
+</script>
+</p>
+<p>The left side of the equation is</p>
+<p>
+<script type="math/tex; mode=display"> 
+\lim_{N \to \infty} \frac{1}{2 \pi}\int_{0}^{2\pi} S_N(f)(\theta) e^{-ikθ} d \theta =
+\lim_{N \to \infty} \widehat{S_N(f)}(k) =
+\lim_{N \to \infty} \hat{f}(k) = \hat{f}(k)
+</script>
+</p>
+<p>The right side of the equation is</p>
+<p>
+<script type="math/tex; mode=display"> 
+\frac{1}{2 \pi}\int_{0}^{2\pi} g(\theta) e^{-ikθ} d \theta = \hat{g}(k)
+</script>
+</p>
+<p>Therefore we have <script type="math/tex">\hat{g}(k) = \hat{f}(k)</script>.
+So <script type="math/tex">\widehat{(f-g)}(n) = 0</script>.</p>
+<p>Then apply Corollary 2.2, we know, <script type="math/tex">f = g</script>.</p>
+<p>This concludes the proof.</p>
+<p>
+<script type="math/tex">\square</script>
+</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../ch01ex/" class="btn btn-neutral float-left" title="Chapter 01 Exercises"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../fach02ex/" class="btn btn-neutral float-right" title="Fourier Analysis Chapter 02 Exercises">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/eroicaleo/fourier-transform/" class="fa fa-code-fork" style="color: #fcfcfc"> Github</a>
+        </span>
+    
+    
+      <span><a href="../ch01ex/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../fach02ex/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

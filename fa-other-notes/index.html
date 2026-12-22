@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Fourier Analysis Other Notes - Lectures on the Fourier Transform and Its Applications</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Fourier Analysis Other Notes";
+        var mkdocs_page_input_path = "fa-other-notes.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> Lectures on the Fourier Transform and Its Applications
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Home</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../ch01notes/">Chapter 01 Notes</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../ch01ex/">Chapter 01 Exercises</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../fach02notes/">Fourier Analysis Chapter 02 Notes</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../fach02ex/">Fourier Analysis Chapter 02 Exercises</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Fourier Analysis Other Notes</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#useful-theorems-from-understanding-analsis-2nd-ed">Useful Theorems from Understanding Analsis 2nd Ed</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#theorem-744-integrable-limit-theorem">Theorem 7.4.4 (Integrable Limit Theorem).</a>
+    </li>
+        </ul>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../appendix-b/">Appendix B</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">Lectures on the Fourier Transform and Its Applications</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Fourier Analysis Other Notes</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/eroicaleo/fourier-transform/blob/main/docs/fa-other-notes.md" class="icon icon-github"> Edit on Github</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="chapter-0-useful-equations">Chapter 0. Useful Equations</h1>
+<ul>
+<li>Integral by parts</li>
+</ul>
+<p>
+<script type="math/tex; mode=display"> 
+f(b) g(b) - f(a) g(a)
+= \int_{a}^{b} f'(x) g(x) dx +
+\int_{a}^{b} f(x) g'(x) dx
+</script>
+</p>
+<ul>
+<li>
+<p>Change of variables</p>
+</li>
+<li>
+<p>
+<script type="math/tex">f</script> is a real function defined on <script type="math/tex">[a,b] \subset \mathbb{R}</script>, if
+<script type="math/tex">f</script> riemann integrable, then <script type="math/tex">f</script> is bounded.</p>
+</li>
+</ul>
+<p><strong>Proof</strong>:</p>
+<p>We prove by contraposition.
+We want to prove if <script type="math/tex">f</script> is not bounded,
+then <script type="math/tex">f</script> is not integrable.</p>
+<p>Assume <script type="math/tex">P</script> is a partition of <script type="math/tex">[a,b]</script>, <script type="math/tex">a = x_1 < x_2 < \cdots < x_n = b</script>.
+then we can find at least a <script type="math/tex">i</script> such that <script type="math/tex">f</script> is not bounded
+in <script type="math/tex">[x_i, x_{i+1}]</script>, otherwise <script type="math/tex">f</script> is bounded on <script type="math/tex">[a,b]</script>.
+Then on <script type="math/tex">[x_i, x_{i+1}]</script>, either the supremum of <script type="math/tex">f</script>
+is <script type="math/tex">+ \infty</script> or the infimum of <script type="math/tex">f</script> is <script type="math/tex">- \infty</script>.
+Then either <script type="math/tex">U(f, P) = +\infty</script> or <script type="math/tex">L(f,P) = -\infty</script>.</p>
+<p>Then <script type="math/tex">f</script> is not integrable.</p>
+<p>
+<script type="math/tex">\square</script>
+</p>
+<h2 id="useful-theorems-from-understanding-analsis-2nd-ed">Useful Theorems from Understanding Analsis 2nd Ed</h2>
+<h4 id="theorem-744-integrable-limit-theorem">Theorem 7.4.4 (Integrable Limit Theorem).</h4>
+<p>Assume that <script type="math/tex">f_n → f</script> uniformly on <script type="math/tex">[a,b]</script> and that each <script type="math/tex">f_n</script> is integrable.
+Then, <script type="math/tex">f</script> is integrable and</p>
+<p>
+<script type="math/tex; mode=display"> 
+\lim_{n \to \infty} \int_{a}^{b} f_n = \int_{a}^{b} f
+</script>
+</p>
+<h1 id="chapter-2-basic-properties-of-fourier-series">Chapter 2. BASIC PROPERTIES OF FOURIER SERIES</h1>
+<h2 id="21-examples-and-formulation-of-the-problem">2.1 Examples and formulation of the problem</h2>
+<h2 id="23-convolutions">2.3 Convolutions</h2>
+<p>Here is one small step for proving Proposition 3.1 (vi):</p>
+<p>If <script type="math/tex">f(x,y)</script> defined in <script type="math/tex">[a,b] \times [c,d] \subset \mathbb{R}^2</script>, and
+it's a continuous function. Then the order of integration can be changed.</p>
+<p>
+<script type="math/tex; mode=display"> 
+\int_{a}^{b}
+\left( \int_{c}^{d} f(x,y) dy \right) dx
+=
+\int_{c}^{d}
+\left( \int_{a}^{b} f(x,y) dx \right) dy
+</script>
+</p>
+<p>ChatGPT gives this results:</p>
+<p>Define</p>
+<p>
+<script type="math/tex; mode=display"> 
+F(x,y)=\int_a^x\int_c^y f(s,t)\,dt\,ds.
+</script>
+</p>
+<p>
+<script type="math/tex; mode=display">
+\frac{\partial^2 F}{\partial y\,\partial x}(x,y)=f(x,y).
+</script>
+</p>
+<p>I would like to prove this. Let </p>
+<p>
+<script type="math/tex; mode=display"> 
+g(s, y) = \int_c^y f(s,t)\,dt
+</script>
+</p>
+<p>Given any fixed <script type="math/tex">y_0</script>, since <script type="math/tex">f(s,t)</script> is continuous on the close set <script type="math/tex">[a,b] \times [c,d]</script>,
+it's uniformly continuous on <script type="math/tex">[a,b] \times [c,d]</script>.</p>
+<p>Then given any <script type="math/tex">\epsilon</script>, we can find <script type="math/tex">\delta</script>, as long as <script type="math/tex">|s'-s| < \delta</script>,
+<script type="math/tex">|f(s,y_0) - f(s',y_0)| < \frac{\epsilon }{y_0 - c}</script>.</p>
+<p>So</p>
+<p>
+<script type="math/tex; mode=display">
+\begin{align*}
+|g(s,y_0) - g(s',y_0)|
+&= |\int_{c}^{y_0}f(s,t) dt - \int_{c}^{y_0}f(s',t) dt| \\
+& \leq
+\int_{c}^{y_0} |f(s,t) - f(s',t)| dt \\
+&< \frac{\epsilon }{y_0 - c} (y_0 - c) \\
+&= \epsilon
+\end{align*} 
+</script>
+</p>
+<p>So <script type="math/tex">g(s, y_0)</script> is continuous, thus integrable. Then</p>
+<p>
+<script type="math/tex; mode=display"> 
+F(x,y) = \int_{a}^{x} g(s,y) ds
+</script>
+</p>
+<p>From the fundamental theorem of calculus,</p>
+<p>
+<script type="math/tex; mode=display">
+\frac{\partial F}{\partial x} (x, y) = g(x,y) = \int_{c}^{y} f(x,t) dt
+</script>
+</p>
+<p>Then use the the fundamental theorem of calculus again</p>
+<p>
+<script type="math/tex; mode=display"> 
+\begin{align*}
+\frac{\partial^2 F}{\partial y\,\partial x}(x,y)
+&= \frac{\partial g}{\partial y} (x, y) \\
+&= f(x,y)
+\end{align*} 
+</script>
+</p>
+<p>Next we want to prove</p>
+<p>
+<script type="math/tex; mode=display"> 
+\frac{\partial F}{\partial y}(x,y)
+=
+\int_a^x f(s,y)\,ds,
+</script>
+</p>
+<p>On the left side</p>
+<p>
+<script type="math/tex; mode=display">
+\begin{align*}
+\frac{F(x, y+h) - F(x, y)}{h}
+&=
+\frac{1}{h}
+\left( 
+    \int_{a}^{x} g(s,y+h) ds -
+    \int_{a}^{x} g(s,y) ds
+ \right) 
+\end{align*} 
+</script>
+</p>
+<p>And note <script type="math/tex">g(s, y) = \int_c^y f(s,t)\,dt</script>.</p>
+<p>So</p>
+<p>
+<script type="math/tex; mode=display"> 
+\begin{align*}
+\frac{1}{h}
+\left( 
+    \int_{a}^{x} g(s,y+h) ds -
+    \int_{a}^{x} g(s,y) ds
+ \right)
+ &=
+\int_{a}^{x}
+\frac{1}{h}
+\left( \int_y^{y+h} f(s,t)\,dt \right) ds
+\end{align*} 
+</script>
+</p>
+<p>Then consider</p>
+<p>
+<script type="math/tex; mode=display"> 
+\begin{align*}
+\int_{a}^{x}
+\frac{1}{h}
+\left( \int_y^{y+h} f(s,t)\,dt \right) ds
+-
+\int_{a}^{x} f(s, y) ds
+&=
+\int_{a}^{x}
+\left( 
+\frac{1}{h} \int_{y}^{y+h} f(s,t) dt - f(s,y)
+\right) ds \\
+&=
+\int_{a}^{x}
+\left( 
+\frac{1}{h} \int_{y}^{y+h} (f(s,t) - f(s,y))dt 
+\right) ds
+\end{align*} 
+</script>
+</p>
+<p>Since <script type="math/tex">f(x,y)</script> is continuous, then it's uniformly continuous.
+Then for any <script type="math/tex">s</script> we can find <script type="math/tex">h</script>, if <script type="math/tex">t \in [y,y+h]</script>,
+<script type="math/tex">|f(s,t) - f(s,y)| < \frac{\epsilon}{|x-a|}</script>.</p>
+<p>So</p>
+<p>
+<script type="math/tex; mode=display"> 
+\begin{align*}
+\left| 
+\int_{a}^{x}
+\left( 
+\frac{1}{h} \int_{y}^{y+h} (f(s,t) - f(s,y))dt 
+\right) ds
+ \right| 
+& \leq 
+\int_{a}^{x}
+\left| 
+\left( 
+\frac{1}{h} \int_{y}^{y+h} (f(s,t) - f(s,y))dt 
+\right)
+ \right| ds \\
+& \leq 
+\int_{a}^{x}
+\left( 
+\frac{1}{h}
+\int_{y}^{y+h}
+\left| 
+f(s,t) - f(s,y)
+ \right| dt
+ \right) ds
+ \\
+& <
+\int_{a}^{x}
+\left( 
+\frac{1}{h}
+\int_{y}^{y+h}
+\frac{\epsilon}{|x-a|} dt \right) ds \\
+&=
+\int_{a}^{x}
+\frac{\epsilon}{|x-a|} ds \\
+&= \epsilon
+\end{align*} 
+</script>
+</p>
+<p>So</p>
+<p>$$ 
+\begin{align*}</p>
+<p>\frac{\partial F}{\partial y}(x,y)
+&amp;=
+\lim_{h \to 0}
+\frac{F(x, y+h) - F(x, y)}{h} \
+&amp;=
+\lim_{h \to 0}
+\frac{1}{h}
+\left( 
+    \int_{a}^{x} g(s,y+h) ds -
+    \int_{a}^{x} g(s,y) ds
+ \right) \
+&amp;=
+\int_a^x f(s,y)\,ds
+\end{align*} 
+$$</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../fach02ex/" class="btn btn-neutral float-left" title="Fourier Analysis Chapter 02 Exercises"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../appendix-b/" class="btn btn-neutral float-right" title="Appendix B">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/eroicaleo/fourier-transform/" class="fa fa-code-fork" style="color: #fcfcfc"> Github</a>
+        </span>
+    
+    
+      <span><a href="../fach02ex/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../appendix-b/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
