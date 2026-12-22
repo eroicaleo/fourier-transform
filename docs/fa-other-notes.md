@@ -10,6 +10,37 @@ $$
 
 * Change of variables
 
+* $f$ is a real function defined on $[a,b] \subset \mathbb{R}$, if
+$f$ riemann integrable, then $f$ is bounded.
+
+**Proof**:
+
+We prove by contraposition.
+We want to prove if $f$ is not bounded,
+then $f$ is not integrable.
+
+Assume $P$ is a partition of $[a,b]$, $a = x_1 < x_2 < \cdots < x_n = b$.
+then we can find at least a $i$ such that $f$ is not bounded
+in $[x_i, x_{i+1}]$, otherwise $f$ is bounded on $[a,b]$.
+Then on $[x_i, x_{i+1}]$, either the supremum of $f$
+is $+ \infty$ or the infimum of $f$ is $- \infty$.
+Then either $U(f, P) = +\infty$ or $L(f,P) = -\infty$.
+
+Then $f$ is not integrable.
+
+$\square$
+
+## Useful Theorems from Understanding Analsis 2nd Ed
+
+#### Theorem 7.4.4 (Integrable Limit Theorem).
+  
+Assume that $f_n → f$ uniformly on $[a,b]$ and that each $f_n$ is integrable.
+Then, $f$ is integrable and
+
+$$ 
+\lim_{n \to \infty} \int_{a}^{b} f_n = \int_{a}^{b} f
+$$
+
 
 # Chapter 2. BASIC PROPERTIES OF FOURIER SERIES
 
